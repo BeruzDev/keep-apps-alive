@@ -1,0 +1,29 @@
+name: Keep Apps Alive
+
+on:
+  schedule:
+    # Cada 5 minutos
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # Para poder ejecutar manualmente
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Ping Chat App
+        run: |
+          echo "Pinging Chat App..."
+          curl -f https://chat-node-js-2u1m.onrender.com/health || curl -f https://chat-node-js-2u1m.onrender.com/
+          echo "✅ Chat app pinged successfully at $(date)"
+      
+      - name: Ping Craft-It API  
+        run: |
+          echo "Pinging Craft-It Backend..."
+          curl -f https://link-shortener-backend-1u0r.onrender.com/health || curl -f https://link-shortener-backend-1u0r.onrender.com/
+          echo "✅ Craft-It API pinged successfully at $(date)"
+          
+      - name: Log execution
+        run: |
+          echo "🚀 Keep-alive cycle completed at $(date)"
+          echo "Next execution in 5 minutes"

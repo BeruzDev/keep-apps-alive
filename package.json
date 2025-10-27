@@ -1,0 +1,17 @@
+{
+  "name": "keep-apps-alive",
+  "version": "1.0.0", 
+  "description": "Keep Render apps alive to avoid cold start",
+  "main": "index.js",
+  "scripts": {
+    "test-ping": "node test-ping.js"
+  },
+  "keywords": [
+    "render",
+    "keep-alive",
+    "nodejs",
+    "github-actions"
+  ],
+  "author": "Albert Castro",
+  "license": "MIT"
+}
