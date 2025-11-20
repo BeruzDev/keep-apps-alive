@@ -1,10 +1,10 @@
 name: Keep Apps Alive
 
-on:
-  schedule:
+#on:
+#  schedule:
     # Cada 5 minutos
-    - cron: '*/5 * * * *'
-  workflow_dispatch: # Para poder ejecutar manualmente
+#    - cron: '*/5 * * * *'
+#  workflow_dispatch: # Para poder ejecutar manualmente
 
 jobs:
   keep-alive:
